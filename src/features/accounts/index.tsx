@@ -166,6 +166,11 @@ function SetupForm() {
       // Signed out, its cached mail is not painted again (Qt's cacheStore.clear()).
       if (!signedIn) AccountCache.forget(id);
     },
+    refusal() {
+      const id = account()?.id;
+      const status = id ? app.accounts().find((a) => a.id === id) : undefined;
+      return status && status.signedIn === false ? String(status.error ?? "") : "";
+    },
     async remove() {
       const request = Accounts.removalRequest(accountsStore.list(), index());
       if (!request) {
